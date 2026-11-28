@@ -11,7 +11,7 @@ void main() async {
   // TEMPORARY: forces onboarding to show again. DELETE this line after testing.
   (await SharedPreferences.getInstance()).remove('has_seen_onboarding');
 
-  // Set transparent status bar
+  // Setting up transparent status bar
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
