@@ -65,7 +65,9 @@ class User {
       phone: json['phone'] as String?,
       role: json['role'] as String? ?? 'customer',
       avatarUrl: json['avatar_url'] as String?,
-      stylePreferences: List<String>.from(json['style_preferences'] ?? ['Casual']),
+      stylePreferences: List<String>.from(
+        json['style_preferences'] ?? ['Casual'],
+      ),
       preferredLanguage: json['preferred_language'] as String? ?? 'English',
       ordersCount: json['orders_count'] as int? ?? 0,
       favoritesCount: json['favorites_count'] as int? ?? 0,
@@ -74,16 +76,16 @@ class User {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'email': email,
-        'phone': phone,
-        'role': role,
-        'avatar_url': avatarUrl,
-        'style_preferences': stylePreferences,
-        'preferred_language': preferredLanguage,
-        'orders_count': ordersCount,
-        'favorites_count': favoritesCount,
-        'saved_carts_count': savedCartsCount,
-      };
+    'id': id,
+    'name': name,
+    'email': email,
+    'phone': phone,
+    'role': role,
+    'avatar_url': avatarUrl,
+    'style_preferences': stylePreferences,
+    'preferred_language': preferredLanguage,
+    'orders_count': ordersCount,
+    'favorites_count': favoritesCount,
+    'saved_carts_count': savedCartsCount,
+  };
 }
