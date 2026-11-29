@@ -1,0 +1,47 @@
+name: mirora
+description: "MIRORA – AI-Powered Virtual Fashion Studio"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # Navigation
+  go_router: ^14.0.0
+
+  # State Management
+  flutter_riverpod: ^2.6.1
+
+  # Networking
+  dio: ^5.7.0
+
+  # Secure Storage & Preferences
+  flutter_secure_storage: ^9.2.2
+  shared_preferences: ^2.3.3
+
+  # Image handling
+  image_picker: ^1.2.4
+  cached_network_image: ^3.4.1
+
+  # UI Utilities
+  google_fonts: ^6.2.1
+  shimmer: ^3.0.0
+  smooth_page_indicator: ^1.2.0
+  http: ^1.6.0
+  http_parser: ^4.1.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/garment.jpg
+    - assets/person.jpg
