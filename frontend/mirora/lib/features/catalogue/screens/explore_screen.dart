@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_dimensions.dart';
-import '../../../core/constants/app_text_styles.dart';
-import '../../../shared/widgets/product_card.dart';
-import '../providers/catalogue_provider.dart';
-import '../widgets/filters_bottom_sheet.dart';
+
+import '../../../../../core/constants/app_colors.dart';
+import '../../../../../core/constants/app_dimensions.dart';
+import '../../../../../core/constants/app_text_styles.dart';
+import '../../../../../shared/widgets/product_card.dart';
+import '../../../providers/catalogue_provider.dart';
+import '../../../widgets/filters_bottom_sheet.dart';
 
 class ExploreScreen extends ConsumerStatefulWidget {
   const ExploreScreen({super.key, this.searchQuery});
@@ -60,7 +61,11 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.tune_rounded, color: Colors.white, size: 22),
+                    icon: const Icon(
+                      Icons.tune_rounded,
+                      color: Colors.white,
+                      size: 22,
+                    ),
                     onPressed: _showFilters,
                   ),
                   Text(
@@ -71,7 +76,11 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.shopping_cart_outlined, color: Colors.white, size: 22),
+                    icon: const Icon(
+                      Icons.shopping_cart_outlined,
+                      color: Colors.white,
+                      size: 22,
+                    ),
                     onPressed: () => context.go('/cart'),
                   ),
                 ],
@@ -96,7 +105,8 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
 
                   return GestureDetector(
                     onTap: () {
-                      ref.read(selectedGenderProvider.notifier).state = mappedGender;
+                      ref.read(selectedGenderProvider.notifier).state =
+                          mappedGender;
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -105,16 +115,22 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                           tab,
                           style: TextStyle(
                             fontSize: 12,
-                            fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
+                            fontWeight: isSelected
+                                ? FontWeight.w800
+                                : FontWeight.w500,
                             letterSpacing: 1.5,
-                            color: isSelected ? AppColors.goldOnDark : Colors.white.withValues(alpha: 0.55),
+                            color: isSelected
+                                ? AppColors.goldOnDark
+                                : Colors.white.withValues(alpha: 0.55),
                           ),
                         ),
                         const SizedBox(height: 4),
                         Container(
                           width: 20,
                           height: 2,
-                          color: isSelected ? AppColors.goldOnDark : Colors.transparent,
+                          color: isSelected
+                              ? AppColors.goldOnDark
+                              : Colors.transparent,
                         ),
                       ],
                     ),
@@ -130,7 +146,10 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
               child: GestureDetector(
                 onTap: () => context.push('/matching-outfits'),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFF1E1710),
                     borderRadius: BorderRadius.circular(12),
@@ -158,7 +177,10 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                         ),
                       ),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 9,
+                          vertical: 3,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.goldButton,
                           borderRadius: BorderRadius.circular(12),
@@ -194,64 +216,79 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
             Expanded(
               child: catalogue.isLoading && products.isEmpty
                   ? const Center(
-                      child: CircularProgressIndicator(color: AppColors.goldOnDark),
+                      child: CircularProgressIndicator(
+                        color: AppColors.goldOnDark,
+                      ),
                     )
                   : catalogue.errorMessage != null && products.isEmpty
-                      ? Center(
-                          child: Padding(
-                            padding: const EdgeInsets.all(24),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const Icon(Icons.cloud_off_rounded,
-                                    size: 48, color: Colors.white70),
-                                const SizedBox(height: 12),
-                                Text(
-                                  catalogue.errorMessage!,
-                                  textAlign: TextAlign.center,
-                                  style: const TextStyle(
-                                      color: Colors.white70, fontSize: 14),
-                                ),
-                                const SizedBox(height: 16),
-                                OutlinedButton(
-                                  onPressed: () => ref
-                                      .read(catalogueProvider.notifier)
-                                      .refresh(),
-                                  style: OutlinedButton.styleFrom(
-                                    foregroundColor: AppColors.goldOnDark,
-                                    side: const BorderSide(
-                                        color: AppColors.goldOnDark),
-                                  ),
-                                  child: const Text('Retry'),
-                                ),
-                              ],
+                  ? Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(
+                              Icons.cloud_off_rounded,
+                              size: 48,
+                              color: Colors.white70,
                             ),
-                          ),
-                        )
-                      : products.isEmpty
-                          ? _EmptyResultsView(onClear: () {
-                              ref.read(selectedGenderProvider.notifier).state = 'All';
-                              ref.read(selectedCategoryProvider.notifier).state = 'All';
-                              ref.read(searchQueryProvider.notifier).state = '';
-                            })
-                          : GridView.builder(
-                              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                              itemCount: products.length,
-                              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 2,
-                                crossAxisSpacing: 14,
-                                mainAxisSpacing: 16,
-                                childAspectRatio: 0.64,
+                            const SizedBox(height: 12),
+                            Text(
+                              catalogue.errorMessage!,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                color: Colors.white70,
+                                fontSize: 14,
                               ),
-                              itemBuilder: (context, index) {
-                                final product = products[index];
-                                return ProductCard(
-                                  product: product,
-                                  isDark: true,
-                                  onTap: () => context.push('/product/${product.id}'),
-                                );
-                              },
                             ),
+                            const SizedBox(height: 16),
+                            OutlinedButton(
+                              onPressed: () => ref
+                                  .read(catalogueProvider.notifier)
+                                  .refresh(),
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: AppColors.goldOnDark,
+                                side: const BorderSide(
+                                  color: AppColors.goldOnDark,
+                                ),
+                              ),
+                              child: const Text('Retry'),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  : products.isEmpty
+                  ? _EmptyResultsView(
+                      onClear: () {
+                        ref.read(selectedGenderProvider.notifier).state = 'All';
+                        ref.read(selectedCategoryProvider.notifier).state =
+                            'All';
+                        ref.read(searchQueryProvider.notifier).state = '';
+                      },
+                    )
+                  : GridView.builder(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 8,
+                      ),
+                      itemCount: products.length,
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 14,
+                            mainAxisSpacing: 16,
+                            childAspectRatio: 0.64,
+                          ),
+                      itemBuilder: (context, index) {
+                        final product = products[index];
+                        return ProductCard(
+                          product: product,
+                          isDark: true,
+                          onTap: () => context.push('/product/${product.id}'),
+                        );
+                      },
+                    ),
             ),
           ],
         ),
