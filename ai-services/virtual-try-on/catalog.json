@@ -1,0 +1,13 @@
+[
+  {"id":"t1","name":"White T-shirt","category":"top","colors":["white"],"styles":["casual","minimal"],"occasions":["casual","sport"],"warmth":1,"rain_ok":false,"image_url":""},
+  {"id":"t2","name":"Navy Formal Shirt","category":"top","colors":["navy"],"styles":["formal","classic"],"occasions":["office","formal"],"warmth":2,"rain_ok":false,"image_url":""},
+  {"id":"t3","name":"Red Sweater","category":"top","colors":["red"],"styles":["casual","cozy"],"occasions":["casual","party"],"warmth":3,"rain_ok":false,"image_url":""},
+  {"id":"b1","name":"Blue Jeans","category":"bottom","colors":["denim"],"styles":["casual","classic"],"occasions":["casual","party"],"warmth":2,"rain_ok":false,"image_url":""},
+  {"id":"b2","name":"Beige Chinos","category":"bottom","colors":["beige"],"styles":["classic","minimal"],"occasions":["office","casual"],"warmth":2,"rain_ok":false,"image_url":""},
+  {"id":"b3","name":"Black Trousers","category":"bottom","colors":["black"],"styles":["formal","classic"],"occasions":["office","formal","party"],"warmth":2,"rain_ok":false,"image_url":""},
+  {"id":"s1","name":"White Sneakers","category":"shoes","colors":["white"],"styles":["casual","minimal"],"occasions":["casual","sport"],"warmth":1,"rain_ok":false,"image_url":""},
+  {"id":"s2","name":"Black Leather Shoes","category":"shoes","colors":["black"],"styles":["formal","classic"],"occasions":["office","formal","party"],"warmth":2,"rain_ok":true,"image_url":""},
+  {"id":"s3","name":"Rain Boots","category":"shoes","colors":["black"],"styles":["casual"],"occasions":["casual"],"warmth":2,"rain_ok":true,"image_url":""},
+  {"id":"o1","name":"Grey Jacket","category":"outerwear","colors":["grey"],"styles":["casual","classic"],"occasions":["casual","office"],"warmth":3,"rain_ok":false,"image_url":""},
+  {"id":"o2","name":"Black Raincoat","category":"outerwear","colors":["black"],"styles":["casual","minimal"],"occasions":["casual","office"],"warmth":2,"rain_ok":true,"image_url":""}
+]
