@@ -1,5 +1,4 @@
 .env
-mirora.db
 venv/
 saved_results/
 last_*.jpg
