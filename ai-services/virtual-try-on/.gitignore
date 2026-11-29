@@ -1,0 +1,13 @@
+.env
+venv/
+saved_results/
+last_*.jpg
+last_*.png
+__pycache__/
+*.pyc
+garment.jpg
+person.jpg
+result.png
+garment.jpg
+person.jpg
+result.png
