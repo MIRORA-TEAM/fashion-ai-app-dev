@@ -39,8 +39,7 @@ ai-fashion-application/
 ├── ai-services/
 │   ├── chatbot-rag/               # RAG-based AI stylist
 │   └── virtual-try-on/             # Core backend and AI services
-├── docs/                           # Project documentation
-└── AI fashion.pdf                  # Project proposal and specifications
+ 
 ```
 
 ---
